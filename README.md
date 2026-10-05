@@ -55,8 +55,17 @@ TestGrid dashboard.
 
 | Contribution | Status | Started | Latest update |
 | :--- | :--- | :--- | :--- |
+| [#82010 — simd: cap emulated 64-bit partial load counts](https://github.com/golang/go/pull/82010) ([Gerrit CL 844845](https://go-review.googlesource.com/c/go/+/844845)) | Open, approved | 2026-10-05 | Code-Review +2 and Commit-Queue +1; LUCI dry run in progress |
 | [#81882 — cmd/cgo: avoid type aliases for old Go versions](https://github.com/golang/go/pull/81882) ([Gerrit CL 841905](https://go-review.googlesource.com/c/go/+/841905)) | Open, under review | 2026-09-30 | CLA and GitHub checks passed; imported into Gerrit and reviewer feedback received |
 | [#81568 — simd/archsimd: clean up "emulated" doc comments](https://github.com/golang/go/issues/81568) | Design proposal awaiting maintainer response | 2026-09-30 | Proposed generator-derived dependency comments and requested direction on direct versus transitive dependencies |
+
+### [#82010 — emulated 64-bit partial-load counts](https://github.com/golang/go/pull/82010)
+
+Corrects the emulated `Int64s`, `Uint64s`, and `Float64s` partial loaders so
+they report the number of elements actually loaded instead of the full input
+slice length. Regression tests cover normal dispatch and forced emulation. The
+change was imported as Gerrit CL 844845, received Code-Review +2, and entered
+the LUCI dry-run queue.
 
 ### [#81882 — cgo compatibility with older Go versions](https://github.com/golang/go/pull/81882)
 
