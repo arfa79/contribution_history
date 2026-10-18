@@ -1,11 +1,24 @@
 # Contribution History
 
-A living record of my open-source contributions to
-**[Vector](https://github.com/vectordotdev/vector)** and the
-**[Kubernetes](https://github.com/kubernetes)** ecosystem, plus work on the
-**[Go programming language](https://github.com/golang/go)**.
+A living record of my open-source contributions to the
+**[Linux kernel](https://www.kernel.org/)**,
+**[Vector](https://github.com/vectordotdev/vector)**,
+**[Kubernetes](https://github.com/kubernetes)**,
+**[Go programming language](https://github.com/golang/go)**, and
+**[NVIDIA RAPIDS Accelerator for Apache Spark](https://github.com/NVIDIA/cudf-spark)**
+projects.
 
 ## Summary
+
+Status checked on **2026-10-18**:
+
+| Project | Submitted work | Current state |
+| :--- | :--- | :--- |
+| Linux | 1 patch revision | v2 is open in Patchwork; no reviewer reply recorded |
+| Vector | 15 pull requests | 14 merged, 1 open |
+| Kubernetes | 1 pull request | Merged |
+| Go | 3 pull requests and 1 related proposal issue | 3 open; one approved, one on hold, one awaiting direction |
+| NVIDIA | 1 pull request | Open; visible GitHub checks pass |
 
 Current Vector totals:
 
@@ -14,6 +27,16 @@ Current Vector totals:
 - **1 open pull request**
 - Primary language: **Rust**
 - Focus areas: metrics ingestion, HTTP configuration, and code maintenance
+
+## Linux Contributions
+
+| Patch | Version | Status | Submitted | Latest update |
+| :--- | :--- | :--- | :--- | :--- |
+| [selftests: ALSA: Skip timer tests when device is unavailable](https://patchwork.kernel.org/project/alsa-devel/patch/20260927064430.2112688-1-arfa79lg@gmail.com/) | v2 | New | 2026-09-27 | Patchwork records no reviewer reply or CI check |
+
+The patch makes ALSA userspace-timer selftests skip when the timer device is
+unavailable because the kernel lacks the required sound configuration, while
+preserving failures for unexpected errors.
 
 ## Vector Contributions
 
@@ -55,32 +78,50 @@ TestGrid dashboard.
 
 | Contribution | Status | Started | Latest update |
 | :--- | :--- | :--- | :--- |
-| [#82010 — simd: cap emulated 64-bit partial load counts](https://github.com/golang/go/pull/82010) ([Gerrit CL 844845](https://go-review.googlesource.com/c/go/+/844845)) | Open, approved | 2026-10-05 | Code-Review +2 and Commit-Queue +1; LUCI dry run in progress |
-| [#81882 — cmd/cgo: avoid type aliases for old Go versions](https://github.com/golang/go/pull/81882) ([Gerrit CL 841905](https://go-review.googlesource.com/c/go/+/841905)) | Open, under review | 2026-09-30 | CLA and GitHub checks passed; imported into Gerrit and reviewer feedback received |
-| [#81568 — simd/archsimd: clean up "emulated" doc comments](https://github.com/golang/go/issues/81568) | Design proposal awaiting maintainer response | 2026-09-30 | Proposed generator-derived dependency comments and requested direction on direct versus transitive dependencies |
+| [#82010 — simd: cap emulated 64-bit partial load counts](https://github.com/golang/go/pull/82010) ([Gerrit CL 844845](https://go-review.googlesource.com/c/go/+/844845)) | Open, approved | 2026-10-05 | Code-Review +2; LUCI dry run passed; no requested code change |
+| [#81977 — simd/archsimd: document emulation dependencies](https://github.com/golang/go/pull/81977) ([Gerrit CL 844365](https://go-review.googlesource.com/c/go/+/844365)) | Open, on hold | 2026-10-03 | Reviewer requested waiting for a potentially conflicting documentation project |
+| [#81882 — cmd/cgo: avoid type aliases for old Go versions](https://github.com/golang/go/pull/81882) ([Gerrit CL 841905](https://go-review.googlesource.com/c/go/+/841905)) | Open, awaiting direction | 2026-09-30 | Maintainer questioned whether unsupported old Go versions justify the change; no code update requested |
+| [#81568 — simd/archsimd: clean up "emulated" doc comments](https://github.com/golang/go/issues/81568) | Related proposal issue | 2026-09-30 | Tracks the design question implemented by PR #81977, which is currently on hold |
 
 ### [#82010 — emulated 64-bit partial-load counts](https://github.com/golang/go/pull/82010)
 
 Corrects the emulated `Int64s`, `Uint64s`, and `Float64s` partial loaders so
 they report the number of elements actually loaded instead of the full input
 slice length. Regression tests cover normal dispatch and forced emulation. The
-change was imported as Gerrit CL 844845, received Code-Review +2, and entered
-the LUCI dry-run queue.
+change was imported as Gerrit CL 844845, received Code-Review +2, and passed
+the LUCI dry run.
+
+### [#81977 — archsimd emulation dependency documentation](https://github.com/golang/go/pull/81977)
+
+Generates `Emulated: ...` documentation from implementation dependencies so
+the comments stay synchronized with the SIMD operation graph. Gerrit review is
+on hold while a potentially overlapping documentation project is evaluated;
+the reviewer has not requested a code change.
 
 ### [#81882 — cgo compatibility with older Go versions](https://github.com/golang/go/pull/81882)
 
 Updates generated cgo code to avoid language-level type aliases when targeting
-Go versions that predate alias support. The change has passed the Google CLA
-and GitHub checks, was imported as Gerrit CL 841905, and has received its first
-review feedback.
+Go versions that predate alias support. The change passed the Google CLA and
+GitHub checks and was imported as Gerrit CL 841905. A maintainer questioned
+whether support for those old versions is needed, so the change is awaiting
+direction without further code or conflict updates.
 
 ### [#81568 — archsimd emulation documentation](https://github.com/golang/go/issues/81568)
 
 Proposed deriving `Emulated: ...` documentation from generated Go
 implementations so that dependency lists stay synchronized with the code. The
-proposal asks the maintainer to choose between direct and transitive operation
-dependencies and to clarify how reversed single-operation implementations
-should be documented. No maintainer response has been posted yet.
+follow-up implementation is PR #81977 and is currently on hold pending the
+potentially overlapping project.
+
+## NVIDIA Contributions
+
+| PR | Project | Type | Status | Created | Latest update |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [#16266 — Migrate Markdown link checks to Lychee](https://github.com/NVIDIA/cudf-spark/pull/16266) | [cudf-spark](https://github.com/NVIDIA/cudf-spark) | CI/CD | Open | 2026-10-10 | No actionable review thread; visible GitHub checks pass |
+
+Replaces the archived Markdown link-check action with pinned Lychee releases,
+migrates the checker configuration, and repairs links exposed by the new
+validation path.
 
 ## Datadog Work
 
