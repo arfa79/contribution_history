@@ -23,8 +23,8 @@ Status checked on **2026-10-18**:
 Current Vector totals:
 
 - **15 pull requests** submitted
-- **14 merged pull requests**
-- **1 open pull request**
+- **15 merged pull requests**
+- **0 open pull requests**
 - Primary language: **Rust**
 - Focus areas: metrics ingestion, HTTP configuration, and code maintenance
 
@@ -54,7 +54,7 @@ This section is generated from GitHub by `scripts/update_vector_prs.py`.
 | [#26323 — chore(elasticsearch): remove copy receiver lint allows](https://github.com/vectordotdev/vector/pull/26323) | Maintenance | Merged | 2026-09-08 | 2026-09-08 |
 | [#26321 — chore(vector-core): remove fanout pass-by-value lint allow](https://github.com/vectordotdev/vector/pull/26321) | Maintenance | Merged | 2026-09-08 | 2026-09-09 |
 | [#26315 — chore(vector-config): remove borrowed box lint allow](https://github.com/vectordotdev/vector/pull/26315) | Maintenance | Merged | 2026-09-07 | 2026-09-10 |
-| [#26264 — feat(datadog_agent): support v3 series metrics intake](https://github.com/vectordotdev/vector/pull/26264) | Feature | Open | 2026-08-30 | — |
+| [#26264 — feat(datadog_agent): support v3 series metrics intake](https://github.com/vectordotdev/vector/pull/26264) | Feature | Merged | 2026-08-30 | 2026-10-26 |
 | [#26183 — chore(aws kinesis firehose): remove obsolete const lint allow](https://github.com/vectordotdev/vector/pull/26183) | Maintenance | Merged | 2026-08-22 | 2026-08-26 |
 | [#26128 — chore(core): remove obsolete const lint allows](https://github.com/vectordotdev/vector/pull/26128) | Maintenance | Merged | 2026-08-17 | 2026-08-20 |
 | [#26127 — chore(http): remove obsolete const lint allow](https://github.com/vectordotdev/vector/pull/26127) | Maintenance | Merged | 2026-08-17 | 2026-08-17 |
