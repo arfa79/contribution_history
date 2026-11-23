@@ -22,9 +22,9 @@ Status checked on **2026-10-18**:
 
 Current Vector totals:
 
-- **16 pull requests** submitted
+- **17 pull requests** submitted
 - **15 merged pull requests**
-- **1 open pull request**
+- **2 open pull requests**
 - Primary language: **Rust**
 - Focus areas: metrics ingestion, HTTP configuration, and code maintenance
 
@@ -45,6 +45,7 @@ This section is generated from GitHub by `scripts/update_vector_prs.py`.
 <!-- vector-prs:start -->
 | PR | Type | Status | Created | Completed |
 | :--- | :--- | :--- | :--- | :--- |
+| [#27292 — feat(okta source): make page size configurable](https://github.com/vectordotdev/vector/pull/27292) | Feature | Open | 2026-11-23 | — |
 | [#26889 — docs(datadog_agent source): document series API compatibility](https://github.com/vectordotdev/vector/pull/26889) | Documentation | Open | 2026-10-27 | — |
 | [#26455 — chore(vector-common): eliminate zlib limit cast allow](https://github.com/vectordotdev/vector/pull/26455) | Maintenance | Merged | 2026-09-22 | 2026-09-22 |
 | [#26440 — chore(vdev): remove map unwrap lint allow](https://github.com/vectordotdev/vector/pull/26440) | Maintenance | Merged | 2026-09-21 | 2026-09-21 |
